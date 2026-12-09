@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A filling assigns at most one entry $z\\in L$ to each ordered pair $(x,y)\\in L\\times L$. Each specified pair counts as one cell.",
+      "id": "functional-partial-table",
+      "lean_fragment": "abbrev ChernevPrimeSquares.Cell (n : ℕ) := Fin n × Fin n × Fin n\n\ndef ChernevPrimeSquares.IsFunctional {n : ℕ}\n    (cells : Finset (ChernevPrimeSquares.Cell n)) : Prop :=\n  ∀ i j x y : Fin n, (i, j, x) ∈ cells → (i, j, y) ∈ cells → x = y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A group $G$ realizes the filling if there is a bijection $e\\colon L\\to G$ such that $e(x)e(y)=e(z)$ for every specified entry $z$ at $(x,y)$. The same bijection labels rows, columns and entries within a realization. Each group may use its own bijection, and the identity can carry any label.",
+      "id": "realizations",
+      "lean_fragment": "def ChernevPrimeSquares.Realizes {n : ℕ}\n    (cells : Finset (ChernevPrimeSquares.Cell n)) (G : Type) [Group G] : Prop :=\n  ∃ e : Fin n ≃ G, ∀ c ∈ cells, e c.1 * e c.2.1 = e c.2.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each specified pair counts as one cell. A group $G$ realizes the filling if there is a bijection $e\\colon L\\to G$ such that $e(x)e(y)=e(z)$ for every specified entry $z$ at $(x,y)$. The same bijection labels rows, columns and entries within a realization. Each group may use its own bijection, and the identity can carry any label. A filling is identifying if at least one group realizes it and any two groups realizing it are isomorphic.",
+      "id": "identification-and-size",
+      "lean_fragment": "def ChernevPrimeSquares.Identifies {n : ℕ}\n    (cells : Finset (ChernevPrimeSquares.Cell n)) : Prop :=\n  (∃ (G : Type) (_ : Group G), ChernevPrimeSquares.Realizes cells G) ∧\n    ∀ (G H : Type) [Group G] [Group H],\n      ChernevPrimeSquares.Realizes cells G → ChernevPrimeSquares.Realizes cells H →\n        Nonempty (G ≃* H)\n\ndef ChernevPrimeSquares.identifyingSizes (n : ℕ) : Set ℕ :=\n  {m | ∃ cells : Finset (ChernevPrimeSquares.Cell n),\n    ChernevPrimeSquares.IsFunctional cells ∧ ChernevPrimeSquares.Identifies cells ∧\n      cells.card = m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every prime $p$ and nonnegative integer $k$ satisfying\n\n$$\n2^k < p,\\qquad \\binom{3k}{2} < p^2,\n$$\n\ndoes $k+1\\le a(p^2)$ hold?",
+      "id": "conditional-lower-bound",
+      "lean_fragment": "(∀ p k : ℕ, p.Prime → 2 ^ k < p → (3 * k).choose 2 < p ^ 2 →\n    ∀ m ∈ ChernevPrimeSquares.identifyingSizes (p ^ 2), k + 1 ≤ m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "What are the exact values of $a(49)$, $a(121)$, and $a(289)$?",
+      "id": "exact-minimum-49",
+      "lean_fragment": "IsLeast (ChernevPrimeSquares.identifyingSizes 49) 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "What are the exact values of $a(49)$, $a(121)$, and $a(289)$?",
+      "id": "exact-minimum-121",
+      "lean_fragment": "IsLeast (ChernevPrimeSquares.identifyingSizes 121) 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "What are the exact values of $a(49)$, $a(121)$, and $a(289)$?",
+      "id": "exact-minimum-289",
+      "lean_fragment": "IsLeast (ChernevPrimeSquares.identifyingSizes 289) 5",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-79ed18702cfeafa077bf25a6ba03ba072baa7579",
+  "reading": {
+    "en": {
+      "contribution": "The target states the lower bound with both strict inequalities and gives exact, attained minima of 3, 4 and 5 at orders 49, 121 and 289. The fixed TrureTuring declarations prove all four conjuncts.",
+      "credit": "Andrey M. Chernev and Nikolay A. Chernev set out the higher-order research direction in §6 of arXiv:2611.25532v1 and report the small orders in Table 1. TrureTuring fixes the prime-square scope in issue 37387 and in its problem archive. Loning authored the Lean results in commit 16e3714db8bf5395da69fa27bae0f1a183241c21.",
+      "motivation": "A smallest identifying filling measures how few products can force a single isomorphism type. At prime-square orders, it distinguishes the cyclic and elementary abelian types.",
+      "statement": "Let $a(n)$ be the minimum number of specified cells in an identifying partial Cayley table for groups of order $n$. For every prime $p$ and nonnegative integer $k$ satisfying\n\n$$\n2^k < p,\\qquad \\binom{3k}{2} < p^2,\n$$\n\ndoes $k+1\\le a(p^2)$ hold? What are the exact values of $a(49)$, $a(121)$, and $a(289)$?",
+      "title": "Minimum identifying Cayley-table fillings at prime-square orders"
+    },
+    "zh": {
+      "contribution": "目标保留两个严格不等式下的条件下界，并要求 49、121、289 阶的最少格数 3、4、5 分别能够达到。固定的 TrureTuring 声明覆盖全部四项。",
+      "credit": "Andrey M. Chernev 与 Nikolay A. Chernev 在 arXiv:2611.25532v1 第 6 节提出计算高阶最小值，并在表 1 给出小阶结果。TrureTuring 的问题档案及 issue 37387 界定了素数平方阶子题，Loning 在固定提交 16e3714db8bf5395da69fa27bae0f1a183241c21 编写了 Lean 解答。",
+      "motivation": "最少识别填格数衡量多少个乘积关系足以唯一确定群的同构类型。在素数平方阶，它刻画区分循环群与初等阿贝尔群所需的信息。",
+      "statement": "记 $a(n)$ 为能够识别一个 $n$ 阶群的凯莱表部分填充中，指定格数的最小值。对每个素数 $p$ 和满足下列条件的非负整数 $k$，\n\n$$\n2^k < p,\\qquad \\binom{3k}{2} < p^2,\n$$\n\n是否有 $k+1\\le a(p^2)$？$a(49)$、$a(121)$ 和 $a(289)$ 的精确值分别是多少？",
+      "title": "素数平方阶群凯莱表的最少识别填格数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-090547-BAFC-ChernevCayleyPrimeSquareMinimumIdentifyingFillings",
+  "review_scope": {
+    "boundary_cases": "k = 0 and p = 2 are permitted together. Empty fillings, repeated labels and arbitrary identity labels are represented. Inconsistent fillings are excluded by the existence of a realization.",
+    "correspondence": {
+      "conclusion": "The conjunction asserts k + 1 ≤ a(p²) at every admissible pair and requires attained least sizes 3, 4 and 5 at orders 49, 121 and 289, respectively.",
+      "correspondence": "The frozen English statement and portal Chinese statement agree on the conditional bound and the requested exact minima. The target gives the positive lower bound and instantiates IsLeast at the three numerical answers.",
+      "definitions": "Definitions 2–3 and §4 steps 1–4 specify ordered products, a single relabeling per realization, group order and comparison up to isomorphism. Functionality ensures one entry per position. Identification requires exactly one realizing isomorphism type.",
+      "hypotheses": "For the lower bound p is prime and k is a nonnegative integer, with 2^k < p and choose(3k,2) < p². Exact minima concern the three fixed orders and use the same filling definitions.",
+      "reviewer": "site-review-yiXaNUNqvodaACxbrvR_AmIV7mF0m55CHNiNsoyrfGA",
+      "scope": "The four conjuncts resolve the archived prime-square follow-up. The general higher-order direction, the order-25 instance, universal fillings and the n-by-k count are recorded separately.",
+      "source_statement": "arXiv:2611.25532v1, §6 final paragraph, printed and PDF page 7, asks for the minimum filling at higher orders. The fixed TrureTuring archive's Problem section specifies the two strict hypotheses and orders 49, 121 and 289."
+    },
+    "dependencies": "The correspondence uses the versioned paper's §§2–6 and the fixed TrureTuring Problem entry. The proof imports the exact-minima module, which imports the lower bound and the filling definitions transitively.",
+    "domains": "Natural-number orders and counts, with finite groups presented using carriers in Type and relabelings by Fin n. Transport of multiplication along a bijection represents any finite group type on Fin n.",
+    "nonvacuity": "Full cyclic tables witness nonempty size sets at all positive orders. Prime p = 7 and k = 2 exhibit admissible lower-bound hypotheses. The three cyclic addition-chain witnesses give the exact sizes.",
+    "preparer": "site-publication-79ed18702cfeafa077bf25a6ba03ba072baa7579",
+    "reviewer": "site-review-yiXaNUNqvodaACxbrvR_AmIV7mF0m55CHNiNsoyrfGA",
+    "source_sha256": "7b0a88746dcb5d568213cd072f4ae0c2961f4d8e89f7caf6136bfb6b177ba9f5",
+    "target_digest": "bd5e9760b3f9858f4567c056d74c7b0c66f1a598ab6a2b61dc9d8e61af814e7f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrey M. Chernev",
+      "Nikolay A. Chernev"
+    ],
+    "locator": "§6, final paragraph, first research direction, “computation of the minimal filling for higher orders” (printed and PDF p. 7). The two hypotheses and the three orders specify the prime-square follow-up recorded by TrureTuring.",
+    "path": "README.md",
+    "prior_credit": "Chernev and Chernev pose the higher-order direction in §6 and give the small-order values in §5, Table 1. TrureTuring (The Omega Institute) records the scoped formulation and proves the conditional lower bound and the exact minima 3, 4 and 5 at orders 49, 121 and 289, respectively, in ChernevCayley.succ_le_a_prime_sq, ChernevCayley.a_order49, ChernevCayley.a_order121 and ChernevCayley.a_order289.",
+    "revision": "79ed18702cfeafa077bf25a6ba03ba072baa7579",
+    "sha256": "7b0a88746dcb5d568213cd072f4ae0c2961f4d8e89f7caf6136bfb6b177ba9f5"
+  },
+  "source_digest": "7b0a88746dcb5d568213cd072f4ae0c2961f4d8e89f7caf6136bfb6b177ba9f5",
+  "sources": {
+    "README.md": {
+      "sha256": "7b0a88746dcb5d568213cd072f4ae0c2961f4d8e89f7caf6136bfb6b177ba9f5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Equiv.Defs\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Order.Bounds.Basic\n\n/-- A filled cell records its row, column and entry in one shared label set. -/\nabbrev ChernevPrimeSquares.Cell (n : ℕ) := Fin n × Fin n × Fin n\n\ndef ChernevPrimeSquares.IsFunctional {n : ℕ}\n    (cells : Finset (ChernevPrimeSquares.Cell n)) : Prop :=\n  ∀ i j x y : Fin n, (i, j, x) ∈ cells → (i, j, y) ∈ cells → x = y\n\n/-- A realization uses a single bijection for all three positions of each cell. -/\ndef ChernevPrimeSquares.Realizes {n : ℕ}\n    (cells : Finset (ChernevPrimeSquares.Cell n)) (G : Type) [Group G] : Prop :=\n  ∃ e : Fin n ≃ G, ∀ c ∈ cells, e c.1 * e c.2.1 = e c.2.2\n\ndef ChernevPrimeSquares.Identifies {n : ℕ}\n    (cells : Finset (ChernevPrimeSquares.Cell n)) : Prop :=\n  (∃ (G : Type) (_ : Group G), ChernevPrimeSquares.Realizes cells G) ∧\n    ∀ (G H : Type) [Group G] [Group H],\n      ChernevPrimeSquares.Realizes cells G → ChernevPrimeSquares.Realizes cells H →\n        Nonempty (G ≃* H)\n\ndef ChernevPrimeSquares.identifyingSizes (n : ℕ) : Set ℕ :=\n  {m | ∃ cells : Finset (ChernevPrimeSquares.Cell n),\n    ChernevPrimeSquares.IsFunctional cells ∧ ChernevPrimeSquares.Identifies cells ∧\n      cells.card = m}\n\n/-- The prime-square lower bound and three exact minima in the follow-up to §6. -/\ndef wishpool_target_prop : Prop :=\n  (∀ p k : ℕ, p.Prime → 2 ^ k < p → (3 * k).choose 2 < p ^ 2 →\n    ∀ m ∈ ChernevPrimeSquares.identifyingSizes (p ^ 2), k + 1 ≤ m) ∧\n  IsLeast (ChernevPrimeSquares.identifyingSizes 49) 3 ∧\n  IsLeast (ChernevPrimeSquares.identifyingSizes 121) 4 ∧\n  IsLeast (ChernevPrimeSquares.identifyingSizes 289) 5\n",
+    "state": "preparing",
+    "target_digest": "bd5e9760b3f9858f4567c056d74c7b0c66f1a598ab6a2b61dc9d8e61af814e7f"
+  },
+  "target_id": "proposition"
+}
