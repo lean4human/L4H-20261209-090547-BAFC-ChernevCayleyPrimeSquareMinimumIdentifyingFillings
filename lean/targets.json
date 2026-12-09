@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-090547-BAFC-ChernevCayleyPrimeSquareMinimumIdentifyingFillings",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the minimum number of specified cells in an identifying partial Cayley table for groups of order $n$. For every prime $p$ and nonnegative integer $k$ satisfying\n\n$$\n2^k < p,\\qquad \\binom{3k}{2} < p^2,\n$$\n\ndoes $k+1\\le a(p^2)$ hold? What are the exact values of $a(49)$, $a(121)$, and $a(289)$?",
+          "title": "Minimum identifying Cayley-table fillings at prime-square orders",
+          "value": "The two groups of order $p^2$ are the cyclic group and the product of two groups of order $p$. The lower bound measures how many table entries may be needed to distinguish their isomorphism types, and the three exact minima quantify this for specific primes."
+        },
+        "zh": {
+          "statement": "记 $a(n)$ 为能够识别一个 $n$ 阶群的凯莱表部分填充中，指定格数的最小值。对每个素数 $p$ 和满足下列条件的非负整数 $k$，\n\n$$\n2^k < p,\\qquad \\binom{3k}{2} < p^2,\n$$\n\n是否有 $k+1\\le a(p^2)$？$a(49)$、$a(121)$ 和 $a(289)$ 的精确值分别是多少？",
+          "title": "素数平方阶群凯莱表的最少识别填格数",
+          "value": "素数平方阶 $p^2$ 的两种群分别是循环群和两个 $p$ 阶群的直积。下界衡量区分这两种同构类型所需的表项数，三个精确最小值给出了具体素数的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrey M. Chernev",
+          "Nikolay A. Chernev"
+        ],
+        "locator": "§6, final paragraph, first research direction, “computation of the minimal filling for higher orders” (printed and PDF p. 7). The two hypotheses and the three orders specify the prime-square follow-up recorded by TrureTuring.",
+        "path": "README.md",
+        "prior_credit": "Chernev and Chernev pose the higher-order direction in §6 and give the small-order values in §5, Table 1. TrureTuring (The Omega Institute) records the scoped formulation and proves the conditional lower bound and the exact minima 3, 4 and 5 at orders 49, 121 and 289, respectively, in ChernevCayley.succ_le_a_prime_sq, ChernevCayley.a_order49, ChernevCayley.a_order121 and ChernevCayley.a_order289.",
+        "revision": "79ed18702cfeafa077bf25a6ba03ba072baa7579",
+        "sha256": "7b0a88746dcb5d568213cd072f4ae0c2961f4d8e89f7caf6136bfb6b177ba9f5"
+      },
+      "state": "preparing",
+      "target_digest": "bd5e9760b3f9858f4567c056d74c7b0c66f1a598ab6a2b61dc9d8e61af814e7f"
+    }
+  }
 }
