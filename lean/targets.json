@@ -24,6 +24,30 @@
           "value": "素数平方阶 $p^2$ 的两种群分别是循环群和两个 $p$ 阶群的直积。下界衡量区分这两种同构类型所需的表项数，三个精确最小值给出了具体素数的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "k = 0 and p = 2 are permitted together. Empty fillings, repeated labels and arbitrary identity labels are represented. Inconsistent fillings are excluded by the existence of a realization.",
+        "correspondence": {
+          "conclusion": "The conjunction asserts k + 1 ≤ a(p²) at every admissible pair and requires attained least sizes 3, 4 and 5 at orders 49, 121 and 289, respectively.",
+          "correspondence": "The frozen English statement and portal Chinese statement agree on the conditional bound and the requested exact minima. The target gives the positive lower bound and instantiates IsLeast at the three numerical answers.",
+          "definitions": "Definitions 2–3 and §4 steps 1–4 specify ordered products, a single relabeling per realization, group order and comparison up to isomorphism. Functionality ensures one entry per position. Identification requires exactly one realizing isomorphism type.",
+          "hypotheses": "For the lower bound p is prime and k is a nonnegative integer, with 2^k < p and choose(3k,2) < p². Exact minima concern the three fixed orders and use the same filling definitions.",
+          "reviewer": "site-review-yiXaNUNqvodaACxbrvR_AmIV7mF0m55CHNiNsoyrfGA",
+          "scope": "The four conjuncts resolve the archived prime-square follow-up. The general higher-order direction, the order-25 instance, universal fillings and the n-by-k count are recorded separately.",
+          "source_statement": "arXiv:2611.25532v1, §6 final paragraph, printed and PDF page 7, asks for the minimum filling at higher orders. The fixed TrureTuring archive's Problem section specifies the two strict hypotheses and orders 49, 121 and 289."
+        },
+        "dependencies": "The correspondence uses the versioned paper's §§2–6 and the fixed TrureTuring Problem entry. The proof imports the exact-minima module, which imports the lower bound and the filling definitions transitively.",
+        "domains": "Natural-number orders and counts, with finite groups presented using carriers in Type and relabelings by Fin n. Transport of multiplication along a bijection represents any finite group type on Fin n.",
+        "evidence": {
+          "audit_sha256": "ed9b3f2f7bd4e74df8ec205a86167d617957ec30a25dfcaf5e16b6adcd4cbeee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2ecabaeaa038693a60602e763af3226f50a118925b26536df00264be8efb9099"
+        },
+        "nonvacuity": "Full cyclic tables witness nonempty size sets at all positive orders. Prime p = 7 and k = 2 exhibit admissible lower-bound hypotheses. The three cyclic addition-chain witnesses give the exact sizes.",
+        "preparer": "site-publication-79ed18702cfeafa077bf25a6ba03ba072baa7579",
+        "reviewer": "site-review-yiXaNUNqvodaACxbrvR_AmIV7mF0m55CHNiNsoyrfGA",
+        "source_sha256": "7b0a88746dcb5d568213cd072f4ae0c2961f4d8e89f7caf6136bfb6b177ba9f5",
+        "target_digest": "bd5e9760b3f9858f4567c056d74c7b0c66f1a598ab6a2b61dc9d8e61af814e7f"
+      },
       "source": {
         "authors": [
           "Andrey M. Chernev",
@@ -35,7 +59,7 @@
         "revision": "79ed18702cfeafa077bf25a6ba03ba072baa7579",
         "sha256": "7b0a88746dcb5d568213cd072f4ae0c2961f4d8e89f7caf6136bfb6b177ba9f5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bd5e9760b3f9858f4567c056d74c7b0c66f1a598ab6a2b61dc9d8e61af814e7f"
     }
   }
