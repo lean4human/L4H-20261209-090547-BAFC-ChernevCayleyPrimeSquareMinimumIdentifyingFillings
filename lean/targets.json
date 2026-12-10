@@ -32,11 +32,11 @@
         "locator": "§6, final paragraph, first research direction, “computation of the minimal filling for higher orders” (printed and PDF p. 7). The two hypotheses and the three orders specify the prime-square follow-up recorded by TrureTuring.",
         "path": "README.md",
         "prior_credit": "Chernev and Chernev pose the higher-order direction in §6 and give the small-order values in §5, Table 1. TrureTuring (The Omega Institute) records the scoped formulation and proves the conditional lower bound and the exact minima 3, 4 and 5 at orders 49, 121 and 289, respectively, in ChernevCayley.succ_le_a_prime_sq, ChernevCayley.a_order49, ChernevCayley.a_order121 and ChernevCayley.a_order289.",
-        "revision": "79ed18702cfeafa077bf25a6ba03ba072baa7579",
-        "sha256": "7b0a88746dcb5d568213cd072f4ae0c2961f4d8e89f7caf6136bfb6b177ba9f5"
+        "revision": "29be295888701b7d653e531d035496729b0e1242",
+        "sha256": "2260834945ff5c3be5e3355d0628fd195c123e5a379f45b12cf23664a857b910"
       },
       "state": "preparing",
-      "target_digest": "bd5e9760b3f9858f4567c056d74c7b0c66f1a598ab6a2b61dc9d8e61af814e7f"
+      "target_digest": "d7b5e9a207c3613f776b478a35d9290fca0f7d32732e844c9adf5186eccf04bf"
     }
   }
 }
