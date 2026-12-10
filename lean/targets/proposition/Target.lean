@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Group.Equiv.Defs
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.Order.Bounds.Basic
 
 /-- A filled cell records its row, column and entry in one shared label set. -/
