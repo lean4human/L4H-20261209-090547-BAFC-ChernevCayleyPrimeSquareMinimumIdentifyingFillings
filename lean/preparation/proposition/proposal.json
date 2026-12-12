@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A filling assigns at most one entry $z\\in L$ to each ordered pair $(x,y)\\in L\\times L$.",
+      "id": "partial-table",
+      "lean_fragment": "abbrev ChernevPrimeSquares.Cell (n : ℕ) := Fin n × Fin n × Fin n\n\ndef ChernevPrimeSquares.IsFunctional {n : ℕ}\n    (cells : Finset (ChernevPrimeSquares.Cell n)) : Prop :=\n  ∀ i j x y : Fin n, (i, j, x) ∈ cells → (i, j, y) ∈ cells → x = y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A group $G$ realizes the filling if there is a bijection $e\\colon L\\to G$ such that $e(x)e(y)=e(z)$ for every specified entry $z$ at $(x,y)$. The same bijection labels rows, columns and entries within a realization. Each group may use its own bijection, and the identity can carry any label.",
+      "id": "realization",
+      "lean_fragment": "def ChernevPrimeSquares.Realizes {n : ℕ}\n    (cells : Finset (ChernevPrimeSquares.Cell n)) (G : Type) [Group G] : Prop :=\n  ∃ e : Fin n ≃ G, ∀ c ∈ cells, e c.1 * e c.2.1 = e c.2.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A filling is identifying if at least one group realizes it and any two groups realizing it are isomorphic.",
+      "id": "identification",
+      "lean_fragment": "def ChernevPrimeSquares.Identifies {n : ℕ}\n    (cells : Finset (ChernevPrimeSquares.Cell n)) : Prop :=\n  (∃ (G : Type) (_ : Group G), ChernevPrimeSquares.Realizes cells G) ∧\n    ∀ (G H : Type) [Group G] [Group H],\n      ChernevPrimeSquares.Realizes cells G → ChernevPrimeSquares.Realizes cells H →\n        Nonempty (G ≃* H)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each specified pair counts as one cell.",
+      "id": "cell-count",
+      "lean_fragment": "def ChernevPrimeSquares.identifyingSizes (n : ℕ) : Set ℕ :=\n  {m | ∃ cells : Finset (ChernevPrimeSquares.Cell n),\n    ChernevPrimeSquares.IsFunctional cells ∧ ChernevPrimeSquares.Identifies cells ∧\n      cells.card = m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "What are the exact values of $a(49)$, $a(121)$, and $a(289)$?",
+      "id": "exact-minimum-49",
+      "lean_fragment": "IsLeast (ChernevPrimeSquares.identifyingSizes 49) 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "What are the exact values of $a(49)$, $a(121)$, and $a(289)$?",
+      "id": "exact-minimum-121",
+      "lean_fragment": "IsLeast (ChernevPrimeSquares.identifyingSizes 121) 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "What are the exact values of $a(49)$, $a(121)$, and $a(289)$?",
+      "id": "exact-minimum-289",
+      "lean_fragment": "IsLeast (ChernevPrimeSquares.identifyingSizes 289) 5",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9e7812793b7cbfad967b75646468fffe2e318cf0",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement gives three cells at order forty-nine, four at order one hundred twenty-one, and five at order two hundred eighty-nine. Each minimum must be attained by a filling and must bound the size of every identifying filling from below.",
+      "credit": "Andrey M. Chernev and Nikolay A. Chernev asked for higher-order minima in Section Six. Trureturing at The Omega Institute selected the three orders and proved their exact minima using explicit fillings and a conditional lower bound.",
+      "motivation": "At each of the three orders the cyclic group and the direct product of two cyclic groups of the corresponding prime order are the two group types. The number of specified products measures how much of a multiplication table can suffice to determine its group type.",
+      "statement": "Let $a(n)$ be the minimum number of specified cells in an identifying partial Cayley table for groups of order $n$. What are the exact values of $a(49)$, $a(121)$, and $a(289)$?",
+      "title": "Minimum identifying Cayley-table fillings at orders 49, 121, and 289"
+    },
+    "zh": {
+      "contribution": "形式化命题给出四十九阶最少三格、一百二十一阶最少四格、二百八十九阶最少五格。每个最小值都须由某个可识别填充达到，并且是所有可识别填充格数的下界。",
+      "credit": "安德烈·切尔涅夫与尼古拉·切尔涅夫在第六节提出计算更高阶的最少填格数。欧米伽研究所的 Trureturing 选定这三个阶数，通过具体填充和条件下界证明各自的精确最小值。",
+      "motivation": "对于这三个阶数，各有两种群同构类型，分别是循环群与两个相应素数阶循环群的直积。最少指定格数衡量从部分乘法表唯一确定群的同构类型所需的信息。",
+      "statement": "记 $a(n)$ 为能够识别一个 $n$ 阶群的凯莱表部分填充中，指定格数的最小值。$a(49)$、$a(121)$ 和 $a(289)$ 的精确值分别是多少？",
+      "title": "四十九阶、一百二十一阶和二百八十九阶群凯莱表的最少识别填格数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-090547-BAFC-ChernevCayleyPrimeSquareMinimumIdentifyingFillings",
+  "review_scope": {
+    "boundary_cases": "The identity may carry any label and the same label may occur in multiple positions. Diagonal cells and empty fillings are allowed. The existence of a realization excludes inconsistent fillings.",
+    "correspondence": {
+      "conclusion": "The minima are three, four, and five for orders forty-nine, one hundred twenty-one, and two hundred eighty-nine, respectively. Each claim requires both attainment and a lower bound on every eligible size.",
+      "correspondence": "The labels are Fin n in Lean. Functionality makes the cardinality of triples count cells, the realization predicate preserves the ordered products, and each IsLeast conjunct expresses both membership and the universal lower bound.",
+      "definitions": "The same finite labels index rows, columns, and entries. A realization is a bijection onto a group preserving all specified products. An identifying filling has a realization, and every pair of realizations consists of isomorphic groups.",
+      "hypotheses": "The group order is fixed in each of the three claims and is enforced by the bijection from the labels. The eligible fillings are finite sets of triples with at most one value for each ordered pair.",
+      "reviewer": "site-review-WRi59uF__idYyOFH5FXbIMZcObu4a-TNR-8F2_FYZsA",
+      "scope": "These three orders are specializations of the first research direction, selected in the Trureturing follow-up. The conditional bound is a proof dependency. The universal-filling and counting questions have separate source coordinates.",
+      "source_statement": "In the final paragraph of Section Six on page seven, Andrey M. Chernev and Nikolay A. Chernev ask for the computation of the minimal filling for higher orders. The frozen question asks for three specific values in that computation."
+    },
+    "dependencies": "Page two gives the table and order definitions, and page six uses group isomorphism and simultaneous relabeling. The fixed Trureturing exact-minimum declarations and the shared filling definitions support the forward proof.",
+    "domains": "The common label set contains exactly the prescribed number of labels, cell counts are natural numbers, and any group structure on a finite carrier of that order can be represented on a type in the Lean universe used by the target.",
+    "nonvacuity": "At each order the complete table of a cyclic group is an identifying filling. The leastness obligations further require a filling with the particular asserted size at every order.",
+    "preparer": "site-publication-9e7812793b7cbfad967b75646468fffe2e318cf0",
+    "reviewer": "site-review-WRi59uF__idYyOFH5FXbIMZcObu4a-TNR-8F2_FYZsA",
+    "source_sha256": "1702eb803532017960af4217878e5604da8831528158f2aa4916309363df2cdd",
+    "target_digest": "bd42d45c9bc12874329d9df4f1ed87aa903c21d8eae652dbf5658de0bc329d84"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrey M. Chernev",
+      "Nikolay A. Chernev"
+    ],
+    "locator": "Section Six, final paragraph, first research direction, on printed and PDF page seven. The authors ask for minima at higher orders. The three orders are instances selected in the cited follow-up. Table One of Section Five gives values through order twenty-three.",
+    "path": "README.md",
+    "prior_credit": "Andrey M. Chernev and Nikolay A. Chernev posed the higher-order computation in Section Six and reported the small-order values in Table One of Section Five. Trureturing at The Omega Institute selected the three orders and proved the minima, using both explicit identifying fillings and the conditional prime-square lower bound.",
+    "revision": "9e7812793b7cbfad967b75646468fffe2e318cf0",
+    "sha256": "1702eb803532017960af4217878e5604da8831528158f2aa4916309363df2cdd"
+  },
+  "source_digest": "1702eb803532017960af4217878e5604da8831528158f2aa4916309363df2cdd",
+  "sources": {
+    "README.md": {
+      "sha256": "1702eb803532017960af4217878e5604da8831528158f2aa4916309363df2cdd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Equiv.Defs\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Order.Bounds.Basic\n\n/-- A filled cell records its row, column and entry in one shared label set. -/\nabbrev ChernevPrimeSquares.Cell (n : ℕ) := Fin n × Fin n × Fin n\n\ndef ChernevPrimeSquares.IsFunctional {n : ℕ}\n    (cells : Finset (ChernevPrimeSquares.Cell n)) : Prop :=\n  ∀ i j x y : Fin n, (i, j, x) ∈ cells → (i, j, y) ∈ cells → x = y\n\n/-- A realization uses a single bijection for all three positions of each cell. -/\ndef ChernevPrimeSquares.Realizes {n : ℕ}\n    (cells : Finset (ChernevPrimeSquares.Cell n)) (G : Type) [Group G] : Prop :=\n  ∃ e : Fin n ≃ G, ∀ c ∈ cells, e c.1 * e c.2.1 = e c.2.2\n\ndef ChernevPrimeSquares.Identifies {n : ℕ}\n    (cells : Finset (ChernevPrimeSquares.Cell n)) : Prop :=\n  (∃ (G : Type) (_ : Group G), ChernevPrimeSquares.Realizes cells G) ∧\n    ∀ (G H : Type) [Group G] [Group H],\n      ChernevPrimeSquares.Realizes cells G → ChernevPrimeSquares.Realizes cells H →\n        Nonempty (G ≃* H)\n\ndef ChernevPrimeSquares.identifyingSizes (n : ℕ) : Set ℕ :=\n  {m | ∃ cells : Finset (ChernevPrimeSquares.Cell n),\n    ChernevPrimeSquares.IsFunctional cells ∧ ChernevPrimeSquares.Identifies cells ∧\n      cells.card = m}\n\n/-- The exact minima at three prime-square orders in the follow-up to Section Six. -/\ndef wishpool_target_prop : Prop :=\n  IsLeast (ChernevPrimeSquares.identifyingSizes 49) 3 ∧\n  IsLeast (ChernevPrimeSquares.identifyingSizes 121) 4 ∧\n  IsLeast (ChernevPrimeSquares.identifyingSizes 289) 5\n",
+    "state": "preparing",
+    "target_digest": "bd42d45c9bc12874329d9df4f1ed87aa903c21d8eae652dbf5658de0bc329d84"
+  },
+  "target_id": "proposition"
+}
