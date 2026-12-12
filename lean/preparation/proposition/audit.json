@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Diagonal entries and repeated labels across positions are permitted, and an ordered pair may be unspecified.",
+      "clause": "partial-table",
+      "conclusion": "Two stored triples with the same ordered row and column have equal entry labels.",
+      "definitions": "The labels lie in Fin n and the triples store the row, column, and entry in that order.",
+      "dependencies": "Definition Two describes table entries and Section Four, step two chooses a partial filling.",
+      "hypotheses": "Functionality is required for every cell set counted as a possible identifying filling.",
+      "nonvacuity": "The empty set of triples is functional, as is the complete table of any cyclic realization.",
+      "quantifiers": "Every ordered row and column pair has at most one specified value among the shared labels.",
+      "scope_and_credit": "The paper uses one enumeration of the group and permutes that enumeration for each entire constraint. The fixed archive makes the shared labels explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is freely labeled and repeated occurrences of a label refer to the same element.",
+      "clause": "realization",
+      "conclusion": "The product of the row element and the column element, in that order, equals the entry element.",
+      "definitions": "A realization is a bijective relabeling of the entire group, preserving all prescribed products.",
+      "dependencies": "Section Two, Definitions Two and Three and Section Four, steps three and four support the realization convention.",
+      "hypotheses": "The candidate carries a group structure and its cardinality is forced to be the given number of labels by the bijection.",
+      "nonvacuity": "A partial table taken from an enumerated group is realized by that enumeration.",
+      "quantifiers": "Each proposed group has an existential choice of one bijection, then every prescribed product uses that bijection.",
+      "scope_and_credit": "The permutation of an entire constraint in Chernev and Chernev justifies one simultaneous relabeling per group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An inconsistent pattern is excluded by the existence conjunct, and the empty pattern is admitted only if it identifies.",
+      "clause": "identification",
+      "conclusion": "All realizations have the same isomorphism type and at least one such realization exists.",
+      "definitions": "Nonempty of a multiplicative equivalence records a group isomorphism between the two realizations.",
+      "dependencies": "Section One, page two states uniqueness up to isomorphism and Section Four counts represented isomorphism types.",
+      "hypotheses": "Each group needs its own realizing bijection for the same prescribed cells. The existential conjunct excludes a table that no group realizes.",
+      "nonvacuity": "The complete multiplication table of a group identifies it because any relabelings of this full table induce a multiplicative equivalence.",
+      "quantifiers": "There is at least one realizing group, and the uniqueness condition applies to every pair of realizing groups.",
+      "scope_and_credit": "The existential condition and isomorphism-based uniqueness carry over the original group identification question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size zero is allowed when the empty table identifies the unique group type at that order.",
+      "clause": "cell-count",
+      "conclusion": "The set consists of all and only attainable sizes of identifying partial tables of the given order.",
+      "definitions": "A functional finite set has one triple for every specified pair, so the cardinality counts specified cells.",
+      "dependencies": "Section Five, Table One measures the number of specified cells. Section Four checks whether any smaller partial filling identifies a group.",
+      "hypotheses": "Admissible sizes require both functionality and identification by the witnessing filling.",
+      "nonvacuity": "A complete cyclic table supplies an admissible size for each positive order used in this target.",
+      "quantifiers": "A size is admissible if there exists a finite set of triples witnessing that natural number.",
+      "scope_and_credit": "The original paper counts cells of a partial table and the fixed target represents that count by finite set cardinality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes the empty filling and every positive size below 3. It permits smaller candidate sets and rules out any such set that identifies at order 49.",
+      "clause": "exact-minimum-49",
+      "conclusion": "An identifying filling of 3 cells exists at order 49, and every identifying filling at that order uses at least 3 cells.",
+      "definitions": "Identifying sizes at order 49 are finite cell counts from functional partial tables with one realized isomorphism type.",
+      "dependencies": "ChernevCayley.a_order49 proves the natural infimum equals 3. Positivity makes the size set nonempty, and the solution transfers the attained natural infimum to the frozen least-element claim.",
+      "hypotheses": "This clause compares groups of order 49, the square of 7. The lower comparison applies without additional assumptions on a feasible size.",
+      "nonvacuity": "The fixed exact-value declaration uses the witness threeCells49. The frozen least-element claim also requires the size 3 to belong to the set.",
+      "quantifiers": "The leastness condition at order 49 requires one witness of the given size and a comparison with every feasible size.",
+      "scope_and_credit": "The Chernevs ask for higher-order exact minima in Section Six. Trureturing selected order 49 in its follow-up and proved this value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes the empty filling and every positive size below 4. It permits smaller candidate sets and rules out any such set that identifies at order 121.",
+      "clause": "exact-minimum-121",
+      "conclusion": "An identifying filling of 4 cells exists at order 121, and every identifying filling at that order uses at least 4 cells.",
+      "definitions": "Identifying sizes at order 121 are finite cell counts from functional partial tables with one realized isomorphism type.",
+      "dependencies": "ChernevCayley.a_order121 proves the natural infimum equals 4. Positivity makes the size set nonempty, and the solution transfers the attained natural infimum to the frozen least-element claim.",
+      "hypotheses": "This clause compares groups of order 121, the square of 11. The lower comparison applies without additional assumptions on a feasible size.",
+      "nonvacuity": "The fixed exact-value declaration uses the witness fourCells121. The frozen least-element claim also requires the size 4 to belong to the set.",
+      "quantifiers": "The leastness condition at order 121 requires one witness of the given size and a comparison with every feasible size.",
+      "scope_and_credit": "The Chernevs ask for higher-order exact minima in Section Six. Trureturing selected order 121 in its follow-up and proved this value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes the empty filling and every positive size below 5. It permits smaller candidate sets and rules out any such set that identifies at order 289.",
+      "clause": "exact-minimum-289",
+      "conclusion": "An identifying filling of 5 cells exists at order 289, and every identifying filling at that order uses at least 5 cells.",
+      "definitions": "Identifying sizes at order 289 are finite cell counts from functional partial tables with one realized isomorphism type.",
+      "dependencies": "ChernevCayley.a_order289 proves the natural infimum equals 5. Positivity makes the size set nonempty, and the solution transfers the attained natural infimum to the frozen least-element claim.",
+      "hypotheses": "This clause compares groups of order 289, the square of 17. The lower comparison applies without additional assumptions on a feasible size.",
+      "nonvacuity": "The fixed exact-value declaration uses the witness fiveCells289. The frozen least-element claim also requires the size 5 to belong to the set.",
+      "quantifiers": "The leastness condition at order 289 requires one witness of the given size and a comparison with every feasible size.",
+      "scope_and_credit": "The Chernevs ask for higher-order exact minima in Section Six. Trureturing selected order 289 in its follow-up and proved this value.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "538eda0e228ad3a7c54a3d791facba84f9fe41e19cb7cf0185e80e78114fa064",
+  "repository": "lean4human/L4H-20261209-090547-BAFC-ChernevCayleyPrimeSquareMinimumIdentifyingFillings",
+  "reviewer_operation": "site-review-WRi59uF__idYyOFH5FXbIMZcObu4a-TNR-8F2_FYZsA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original paper on page two asks for unique identification up to isomorphism and defines table entries and group order. Page six checks the same restriction under simultaneous relabeling against group types. Page seven asks for exact higher-order minima beyond the values covered by Table One. The frozen manuscript specializes that first direction to the three selected orders, and all three least-size claims include an attaining witness and a comparison with every feasible size.",
+  "source_digest": "1702eb803532017960af4217878e5604da8831528158f2aa4916309363df2cdd",
+  "target_id": "proposition"
+}

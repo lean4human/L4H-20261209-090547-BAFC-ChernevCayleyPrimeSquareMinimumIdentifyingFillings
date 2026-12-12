@@ -24,6 +24,30 @@
           "value": "这三个素数平方阶各有两种群同构类型，分别是循环群与两个相应素数阶循环群的直积。精确最小值给出唯一识别其中一种类型所需的最少指定乘积数，并排除填格更少的方案。"
         }
       },
+      "review": {
+        "boundary_cases": "The identity may carry any label and the same label may occur in multiple positions. Diagonal cells and empty fillings are allowed. The existence of a realization excludes inconsistent fillings.",
+        "correspondence": {
+          "conclusion": "The minima are three, four, and five for orders forty-nine, one hundred twenty-one, and two hundred eighty-nine, respectively. Each claim requires both attainment and a lower bound on every eligible size.",
+          "correspondence": "The labels are Fin n in Lean. Functionality makes the cardinality of triples count cells, the realization predicate preserves the ordered products, and each IsLeast conjunct expresses both membership and the universal lower bound.",
+          "definitions": "The same finite labels index rows, columns, and entries. A realization is a bijection onto a group preserving all specified products. An identifying filling has a realization, and every pair of realizations consists of isomorphic groups.",
+          "hypotheses": "The group order is fixed in each of the three claims and is enforced by the bijection from the labels. The eligible fillings are finite sets of triples with at most one value for each ordered pair.",
+          "reviewer": "site-review-WRi59uF__idYyOFH5FXbIMZcObu4a-TNR-8F2_FYZsA",
+          "scope": "These three orders are specializations of the first research direction, selected in the Trureturing follow-up. The conditional bound is a proof dependency. The universal-filling and counting questions have separate source coordinates.",
+          "source_statement": "In the final paragraph of Section Six on page seven, Andrey M. Chernev and Nikolay A. Chernev ask for the computation of the minimal filling for higher orders. The frozen question asks for three specific values in that computation."
+        },
+        "dependencies": "Page two gives the table and order definitions, and page six uses group isomorphism and simultaneous relabeling. The fixed Trureturing exact-minimum declarations and the shared filling definitions support the forward proof.",
+        "domains": "The common label set contains exactly the prescribed number of labels, cell counts are natural numbers, and any group structure on a finite carrier of that order can be represented on a type in the Lean universe used by the target.",
+        "evidence": {
+          "audit_sha256": "28bf6b15525022614fe6ad75025d10008bd4879275494791e5cea878d1c7e6ea",
+          "owner_pull_request": 2,
+          "proposal_sha256": "538eda0e228ad3a7c54a3d791facba84f9fe41e19cb7cf0185e80e78114fa064"
+        },
+        "nonvacuity": "At each order the complete table of a cyclic group is an identifying filling. The leastness obligations further require a filling with the particular asserted size at every order.",
+        "preparer": "site-publication-9e7812793b7cbfad967b75646468fffe2e318cf0",
+        "reviewer": "site-review-WRi59uF__idYyOFH5FXbIMZcObu4a-TNR-8F2_FYZsA",
+        "source_sha256": "1702eb803532017960af4217878e5604da8831528158f2aa4916309363df2cdd",
+        "target_digest": "bd42d45c9bc12874329d9df4f1ed87aa903c21d8eae652dbf5658de0bc329d84"
+      },
       "source": {
         "authors": [
           "Andrey M. Chernev",
@@ -35,7 +59,7 @@
         "revision": "9e7812793b7cbfad967b75646468fffe2e318cf0",
         "sha256": "1702eb803532017960af4217878e5604da8831528158f2aa4916309363df2cdd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bd42d45c9bc12874329d9df4f1ed87aa903c21d8eae652dbf5658de0bc329d84"
     }
   }
