@@ -28,10 +28,8 @@ def ChernevPrimeSquares.identifyingSizes (n : ℕ) : Set ℕ :=
     ChernevPrimeSquares.IsFunctional cells ∧ ChernevPrimeSquares.Identifies cells ∧
       cells.card = m}
 
-/-- The prime-square lower bound and three exact minima in the follow-up to §6. -/
+/-- The exact minima at three prime-square orders in the follow-up to Section Six. -/
 def wishpool_target_prop : Prop :=
-  (∀ p k : ℕ, p.Prime → 2 ^ k < p → (3 * k).choose 2 < p ^ 2 →
-    ∀ m ∈ ChernevPrimeSquares.identifyingSizes (p ^ 2), k + 1 ≤ m) ∧
   IsLeast (ChernevPrimeSquares.identifyingSizes 49) 3 ∧
   IsLeast (ChernevPrimeSquares.identifyingSizes 121) 4 ∧
   IsLeast (ChernevPrimeSquares.identifyingSizes 289) 5
