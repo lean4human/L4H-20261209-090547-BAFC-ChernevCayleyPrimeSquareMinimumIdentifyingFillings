@@ -14,14 +14,14 @@
       "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "Let $a(n)$ be the minimum number of specified cells in an identifying partial Cayley table for groups of order $n$. For every prime $p$ and nonnegative integer $k$ satisfying\n\n$$\n2^k < p,\\qquad \\binom{3k}{2} < p^2,\n$$\n\ndoes $k+1\\le a(p^2)$ hold? What are the exact values of $a(49)$, $a(121)$, and $a(289)$?",
-          "title": "Minimum identifying Cayley-table fillings at prime-square orders",
-          "value": "The two groups of order $p^2$ are the cyclic group and the product of two groups of order $p$. The lower bound measures how many table entries may be needed to distinguish their isomorphism types, and the three exact minima quantify this for specific primes."
+          "statement": "Let $a(n)$ be the minimum number of specified cells in an identifying partial Cayley table for groups of order $n$. What are the exact values of $a(49)$, $a(121)$, and $a(289)$?",
+          "title": "Minimum identifying Cayley-table fillings at orders 49, 121, and 289",
+          "value": "At each of these three prime-square orders there are two isomorphism types, the cyclic group and the direct product of two cyclic groups of the corresponding prime order. The exact minima measure how many specified products suffice to identify one of the two types uniquely and rule out every smaller filling."
         },
         "zh": {
-          "statement": "记 $a(n)$ 为能够识别一个 $n$ 阶群的凯莱表部分填充中，指定格数的最小值。对每个素数 $p$ 和满足下列条件的非负整数 $k$，\n\n$$\n2^k < p,\\qquad \\binom{3k}{2} < p^2,\n$$\n\n是否有 $k+1\\le a(p^2)$？$a(49)$、$a(121)$ 和 $a(289)$ 的精确值分别是多少？",
-          "title": "素数平方阶群凯莱表的最少识别填格数",
-          "value": "素数平方阶 $p^2$ 的两种群分别是循环群和两个 $p$ 阶群的直积。下界衡量区分这两种同构类型所需的表项数，三个精确最小值给出了具体素数的情形。"
+          "statement": "记 $a(n)$ 为能够识别一个 $n$ 阶群的凯莱表部分填充中，指定格数的最小值。$a(49)$、$a(121)$ 和 $a(289)$ 的精确值分别是多少？",
+          "title": "四十九阶、一百二十一阶和二百八十九阶群凯莱表的最少识别填格数",
+          "value": "这三个素数平方阶各有两种群同构类型，分别是循环群与两个相应素数阶循环群的直积。精确最小值给出唯一识别其中一种类型所需的最少指定乘积数，并排除填格更少的方案。"
         }
       },
       "source": {
@@ -29,14 +29,14 @@
           "Andrey M. Chernev",
           "Nikolay A. Chernev"
         ],
-        "locator": "§6, final paragraph, first research direction, “computation of the minimal filling for higher orders” (printed and PDF p. 7). The two hypotheses and the three orders specify the prime-square follow-up recorded by TrureTuring.",
+        "locator": "Section Six, final paragraph, first research direction, on printed and PDF page seven. The authors ask for minima at higher orders. The three orders are instances selected in the cited follow-up. Table One of Section Five gives values through order twenty-three.",
         "path": "README.md",
-        "prior_credit": "Chernev and Chernev pose the higher-order direction in §6 and give the small-order values in §5, Table 1. TrureTuring (The Omega Institute) records the scoped formulation and proves the conditional lower bound and the exact minima 3, 4 and 5 at orders 49, 121 and 289, respectively, in ChernevCayley.succ_le_a_prime_sq, ChernevCayley.a_order49, ChernevCayley.a_order121 and ChernevCayley.a_order289.",
-        "revision": "29be295888701b7d653e531d035496729b0e1242",
-        "sha256": "2260834945ff5c3be5e3355d0628fd195c123e5a379f45b12cf23664a857b910"
+        "prior_credit": "Andrey M. Chernev and Nikolay A. Chernev posed the higher-order computation in Section Six and reported the small-order values in Table One of Section Five. Trureturing at The Omega Institute selected the three orders and proved the minima, using both explicit identifying fillings and the conditional prime-square lower bound.",
+        "revision": "9e7812793b7cbfad967b75646468fffe2e318cf0",
+        "sha256": "1702eb803532017960af4217878e5604da8831528158f2aa4916309363df2cdd"
       },
       "state": "preparing",
-      "target_digest": "d7b5e9a207c3613f776b478a35d9290fca0f7d32732e844c9adf5186eccf04bf"
+      "target_digest": "bd42d45c9bc12874329d9df4f1ed87aa903c21d8eae652dbf5658de0bc329d84"
     }
   }
 }
